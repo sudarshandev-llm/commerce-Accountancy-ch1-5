@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ACCOUNTS — Class 11 CBSE | Team Alum Steve</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --clay-bg-1: #eee6d9;
+    --clay-bg-2: #e6dcca;
+    --clay-card: #f2ecdf;
+    --ink: #3d3428;
+    --ink-soft: #6b5f4d;
+
+    --sage: #a9c1a0;
+    --sage-dark: #7c9a72;
+    --terracotta: #e3a26f;
+    --terracotta-dark: #c97b46;
+    --lavender: #b9aed6;
+    --lavender-dark: #8f7fbd;
+    --butter: #ecc873;
+    --butter-dark: #d1a53e;
+    --sky: #93b8cf;
+    --sky-dark: #5e8ca8;
+
+    --shadow-out: 14px 14px 28px rgba(93,78,52,0.28), -10px -10px 24px rgba(255,255,255,0.75);
+    --shadow-in: inset 6px 6px 12px rgba(93,78,52,0.18), inset -6px -6px 12px rgba(255,255,255,0.65);
+    --shadow-btn: 8px 8px 16px rgba(93,78,52,0.25), -6px -6px 14px rgba(255,255,255,0.7);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Nunito', sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,0.5), transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(255,255,255,0.35), transparent 45%),
+      linear-gradient(160deg, var(--clay-bg-1), var(--clay-bg-2));
+    background-attachment:fixed;
+    line-height:1.65;
+    padding:28px 16px 80px;
+  }
+
+  .wrap{max-width:920px; margin:0 auto;}
+
+  /* ============ COVER ============ */
+  .cover{
+    background: linear-gradient(160deg, #f5efe3, #e9dfcb);
+    border-radius:42px;
+    box-shadow: var(--shadow-out);
+    padding:56px 40px;
+    text-align:center;
+    margin-bottom:56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::before{
+    content:"";
+    position:absolute; top:-60px; right:-60px;
+    width:200px; height:200px; border-radius:50%;
+    background: var(--terracotta);
+    box-shadow: var(--shadow-in);
+    opacity:0.55;
+  }
+  .cover::after{
+    content:"";
+    position:absolute; bottom:-70px; left:-50px;
+    width:170px; height:170px; border-radius:50%;
+    background: var(--sage);
+    box-shadow: var(--shadow-in);
+    opacity:0.5;
+  }
+  .cover .eyebrow{
+    font-family:'Quicksand',sans-serif; font-weight:700; letter-spacing:3px;
+    text-transform:uppercase; color:var(--ink-soft); font-size:13px; position:relative; z-index:2;
+  }
+  .cover h1{
+    font-family:'Fraunces', serif; font-weight:900; font-size:52px; margin:14px 0 6px;
+    position:relative; z-index:2;
+  }
+  .cover .sub{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500; font-size:20px;
+    color:var(--ink-soft); position:relative; z-index:2;
+  }
+  .cover .chips{
+    margin-top:28px; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; position:relative; z-index:2;
+  }
+  .chip{
+    background:var(--clay-card); border-radius:30px; padding:9px 18px;
+    box-shadow:var(--shadow-btn); font-family:'Quicksand',sans-serif; font-weight:600; font-size:13.5px;
+  }
+  .cover .brand{
+    margin-top:30px; font-family:'Quicksand',sans-serif; font-weight:700; font-size:14px;
+    color:var(--ink-soft); position:relative; z-index:2;
+  }
+
+  /* ============ CHAPTER MAP ============ */
+  .map{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:56px;
+  }
+  .map-item{
+    background:var(--clay-card); border-radius:26px; padding:18px 10px; text-align:center;
+    box-shadow:var(--shadow-btn); text-decoration:none; color:var(--ink);
+  }
+  .map-num{
+    width:46px; height:46px; border-radius:50%; margin:0 auto 8px; display:flex;
+    align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:800; font-size:20px;
+    color:#fff; box-shadow: var(--shadow-in);
+  }
+  .map-item p{font-family:'Quicksand',sans-serif; font-weight:700; font-size:12.5px; margin:0; color:var(--ink-soft);}
+
+  /* ============ CHAPTER BLOCK ============ */
+  .chapter{
+    background:var(--clay-card); border-radius:38px; box-shadow:var(--shadow-out);
+    padding:38px 34px; margin-bottom:44px; position:relative;
+  }
+  .chapter-head{ display:flex; align-items:center; gap:20px; margin-bottom:8px;}
+  .num-badge{
+    flex:0 0 auto; width:78px; height:78px; border-radius:50%; display:flex; align-items:center;
+    justify-content:center; font-family:'Fraunces',serif; font-weight:900; font-size:34px; color:#fff;
+    box-shadow:var(--shadow-in);
+  }
+  .chapter-head h2{
+    font-family:'Fraunces', serif; font-weight:800; font-size:30px; margin:0;
+  }
+  .chapter-head .tag{
+    font-family:'Quicksand',sans-serif; font-weight:700; font-size:12.5px; text-transform:uppercase;
+    letter-spacing:2px; color:var(--ink-soft); margin:2px 0 0;
+  }
+
+  .c1 .num-badge{background:var(--sage-dark);} .c1 .tag{color:var(--sage-dark);}
+  .c2 .num-badge{background:var(--terracotta-dark);} .c2 .tag{color:var(--terracotta-dark);}
+  .c3 .num-badge{background:var(--lavender-dark);} .c3 .tag{color:var(--lavender-dark);}
+  .c4 .num-badge{background:var(--sky-dark);} .c4 .tag{color:var(--sky-dark);}
+  .c5 .num-badge{background:var(--butter-dark);} .c5 .tag{color:var(--butter-dark);}
+
+  .objectives{
+    background:rgba(255,255,255,0.45); border-radius:24px; padding:18px 22px; margin:22px 0 26px;
+    box-shadow:var(--shadow-in);
+  }
+  .objectives p.lbl{margin:0 0 8px; font-family:'Quicksand',sans-serif; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--ink-soft);}
+  .objectives ul{margin:0; padding-left:20px;}
+  .objectives li{font-size:14.5px; margin-bottom:4px;}
+
+  h3.section-h{
+    font-family:'Fraunces', serif; font-weight:700; font-size:21px; margin:30px 0 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h3.section-h .dot{width:10px; height:10px; border-radius:50%; background:var(--ink-soft); display:inline-block;}
+  .c1 h3.section-h .dot{background:var(--sage-dark);}
+  .c2 h3.section-h .dot{background:var(--terracotta-dark);}
+  .c3 h3.section-h .dot{background:var(--lavender-dark);}
+  .c4 h3.section-h .dot{background:var(--sky-dark);}
+  .c5 h3.section-h .dot{background:var(--butter-dark);}
+
+  p{font-size:15px;}
+
+  /* Key point / important highlight */
+  .key{
+    background:linear-gradient(145deg, #fff6e0, #f7e6b8);
+    border-radius:22px; padding:16px 20px; margin:16px 0;
+    box-shadow: 6px 6px 14px rgba(180,140,50,0.18), -6px -6px 14px rgba(255,255,255,0.8);
+    position:relative; padding-left:52px;
+  }
+  .key::before{
+    content:"★"; position:absolute; left:16px; top:16px; font-size:20px; color:var(--butter-dark);
+  }
+  .key b{color:var(--terracotta-dark);}
+
+  .term{
+    display:inline-block; background:var(--sage); color:#fff; font-weight:700; font-family:'Quicksand',sans-serif;
+    border-radius:14px; padding:1px 10px; font-size:13.5px; margin:0 2px; box-shadow:var(--shadow-btn);
+  }
+
+  .formula{
+    background:linear-gradient(145deg, #e9f0ff, #d9e4f7);
+    border-radius:22px; padding:18px 24px; margin:18px 0; text-align:center;
+    box-shadow: var(--shadow-in);
+    font-family:'Fraunces', serif; font-weight:700; font-size:18px; color:var(--sky-dark);
+  }
+  .formula small{display:block; font-family:'Quicksand',sans-serif; font-weight:600; font-size:12px;
+    text-transform:uppercase; letter-spacing:1.5px; color:var(--ink-soft); margin-bottom:6px;}
+
+  .example{
+    background:rgba(169,193,160,0.18); border-left:6px solid var(--sage-dark); border-radius:0 20px 20px 0;
+    padding:14px 20px; margin:16px 0; font-size:14.5px;
+  }
+  .example b{color:var(--sage-dark);}
+
+  table.clay{
+    width:100%; border-collapse:separate; border-spacing:0; margin:18px 0; border-radius:18px; overflow:hidden;
+    box-shadow:var(--shadow-btn); font-size:13.5px;
+  }
+  table.clay th{
+    background:var(--ink-soft); color:#fff; padding:10px 12px; text-align:left; font-family:'Quicksand',sans-serif; font-weight:700;
+  }
+  table.clay td{padding:9px 12px; background:rgba(255,255,255,0.55); border-bottom:1px solid rgba(0,0,0,0.05);}
+  table.clay tr:last-child td{border-bottom:none;}
+  table.clay tr:nth-child(even) td{background:rgba(255,255,255,0.8);}
+
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0;}
+  .pill{
+    background:var(--clay-card); border-radius:16px; padding:8px 14px; font-size:13px; font-weight:700;
+    font-family:'Quicksand',sans-serif; box-shadow:var(--shadow-btn); color:var(--ink);
+  }
+
+  .journal{
+    background:rgba(185,174,214,0.15); border-radius:20px; padding:14px 20px; margin:14px 0;
+    font-family:'Nunito',sans-serif; font-size:14px; box-shadow:var(--shadow-in);
+  }
+  .journal .je-title{font-weight:800; color:var(--lavender-dark); margin-bottom:6px; font-size:14.5px;}
+  .journal code{
+    display:block; font-family:'Fraunces',serif; font-size:14.5px; line-height:1.9;
+  }
+
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:680px){ .two-col{grid-template-columns:1fr;} .map{grid-template-columns:repeat(3,1fr);} .cover h1{font-size:36px;} .chapter{padding:26px 20px;} .chapter-head h2{font-size:24px;} }
+
+  .diff-card{
+    background:rgba(255,255,255,0.5); border-radius:20px; padding:16px 18px; box-shadow:var(--shadow-in);
+  }
+  .diff-card h4{margin:0 0 8px; font-family:'Quicksand',sans-serif; font-size:14px; text-transform:uppercase; letter-spacing:1px;}
+
+  /* Appropriateness note */
+  .verdict{
+    background: linear-gradient(150deg, #dff0e0, #c9e6cd);
+    border-radius:34px; box-shadow:var(--shadow-out); padding:34px 36px; margin-top:10px;
+  }
+  .verdict h2{font-family:'Fraunces',serif; font-size:26px; margin-top:0;}
+  .verdict .badge-yes{
+    display:inline-flex; align-items:center; gap:8px; background:var(--sage-dark); color:#fff; font-weight:800;
+    font-family:'Quicksand',sans-serif; padding:8px 18px; border-radius:30px; box-shadow:var(--shadow-btn); margin-bottom:16px;
+  }
+
+  footer{
+    text-align:center; font-family:'Quicksand',sans-serif; font-weight:600; color:var(--ink-soft); font-size:13px; margin-top:40px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="eyebrow">CBSE • Class 11</div>
+    <h1>ACCOUNTS</h1>
+    <div class="sub">Comprehensive Revision Notes, reimagined</div>
+    <div class="chips">
+      <div class="chip">📘 Theory Base of Accounting</div>
+      <div class="chip">✍️ Recording of Transactions</div>
+      <div class="chip">🏦 Bank Reconciliation</div>
+      <div class="chip">📉 Depreciation & Reserves</div>
+    </div>
+    <div class="brand">Team Alum Steve · Prepared for Academic Excellence</div>
+  </div>
+
+  <!-- CHAPTER MAP -->
+  <div class="map">
+    <a href="#ch1" class="map-item"><div class="map-num" style="background:var(--sage-dark)">1</div><p>Intro to<br>Accounting</p></a>
+    <a href="#ch2" class="map-item"><div class="map-num" style="background:var(--terracotta-dark)">2</div><p>Theory Base<br>&amp; GAAP</p></a>
+    <a href="#ch3" class="map-item"><div class="map-num" style="background:var(--lavender-dark)">3</div><p>Recording<br>Transactions</p></a>
+    <a href="#ch4" class="map-item"><div class="map-num" style="background:var(--sky-dark)">4</div><p>Bank<br>Reconciliation</p></a>
+    <a href="#ch5" class="map-item"><div class="map-num" style="background:var(--butter-dark)">5</div><p>Depreciation<br>&amp; Reserves</p></a>
+  </div>
+
+  <!-- ================= CHAPTER 1 ================= -->
+  <div class="chapter c1" id="ch1">
+    <div class="chapter-head">
+      <div class="num-badge">1</div>
+      <div>
+        <p class="tag">Chapter One</p>
+        <h2>Theory Base of Accounting — Introduction</h2>
+      </div>
+    </div>
+
+    <div class="objectives">
+      <p class="lbl">You should be able to</p>
+      <ul>
+        <li>Explain the meaning of Accounting, and the link between Accountancy, Accounting and Book-keeping</li>
+        <li>Distinguish Book-keeping from Accounting</li>
+        <li>List the users of accounting information and the advantages/limitations of Accounting</li>
+        <li>Define the basic accounting terms used throughout the syllabus</li>
+      </ul>
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>What is Accounting?</h3>
+    <p>Accounting is the process of collecting, recording, classifying, summarising and communicating financial information to users so they can make judgments and decisions. The American Institute of Certified Public Accountants frames it as the art of recording and interpreting transactions of a financial character in terms of money.</p>
+
+    <div class="key"><b>Key takeaway:</b> Accounting is a <span class="term">service activity</span> — its job is to hand decision-makers useful, quantitative, financial information, not to make the decisions itself.</div>
+
+    <h3 class="section-h"><span class="dot"></span>Objectives of Accounting</h3>
+    <div class="pill-row">
+      <div class="pill">Systematic record-keeping</div>
+      <div class="pill">Ascertain profit or loss</div>
+      <div class="pill">Show financial position</div>
+      <div class="pill">Inform stakeholders</div>
+      <div class="pill">Aid management decisions</div>
+      <div class="pill">Prevent fraud</div>
+    </div>
+
+    <div class="two-col">
+      <div class="diff-card">
+        <h4 style="color:var(--sage-dark)">✔ Advantages</h4>
+        <ul>
+          <li>Court-admissible systematic records</li>
+          <li>Year-on-year comparability</li>
+          <li>Accurate tax assessment</li>
+          <li>Reveals fair purchase/sale price of the business</li>
+        </ul>
+      </div>
+      <div class="diff-card">
+        <h4 style="color:var(--terracotta-dark)">✘ Limitations</h4>
+        <ul>
+          <li>Historical — ignores current worth &amp; price-level changes</li>
+          <li>Ignores non-money facts (staff quality, satisfaction)</li>
+          <li>Open to window dressing</li>
+          <li>Affected by personal judgment (e.g., asset life estimates)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>Book-keeping vs. Accounting</h3>
+    <table class="clay">
+      <tr><th>Book-keeping</th><th>Accounting</th></tr>
+      <tr><td>Recording phase</td><td>Summarising phase</td></tr>
+      <tr><td>Primary stage</td><td>Secondary stage — starts where book-keeping ends</td></tr>
+      <tr><td>Routine, no special skill needed</td><td>Analytical, needs special skill</td></tr>
+      <tr><td>Done by junior book-keepers</td><td>Done by senior accountants</td></tr>
+      <tr><td>Incomplete financial picture</td><td>Complete financial picture</td></tr>
+    </table>
+
+    <h3 class="section-h"><span class="dot"></span>Who Uses Accounting Information?</h3>
+    <table class="clay">
+      <tr><th>Type</th><th>User</th><th>What they want to know</th></tr>
+      <tr><td rowspan="2">Internal</td><td>Owner</td><td>Return on investment, financial health</td></tr>
+      <tr><td>Management</td><td>Performance evaluation for decisions</td></tr>
+      <tr><td rowspan="4">External</td><td>Investors</td><td>Safety &amp; growth of investment</td></tr>
+      <tr><td>Creditors</td><td>Ability to pay debts</td></tr>
+      <tr><td>Lenders</td><td>Repaying capacity, credit-worthiness</td></tr>
+      <tr><td>Tax authorities</td><td>Correct tax assessment</td></tr>
+    </table>
+
+    <h3 class="section-h"><span class="dot"></span>Qualities Good Accounting Information Must Have</h3>
+    <div class="pill-row">
+      <div class="pill">Reliability</div><div class="pill">Relevance</div><div class="pill">Understandability</div><div class="pill">Comparability</div>
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>Essential Vocabulary</h3>
+    <div class="key"><b>Assets</b> = economic resources owned by the business — split into <span class="term">Current</span> (convertible to cash within a year, e.g. debtors, stock) and <span class="term">Non-Current</span> (long-term, e.g. land, machinery — further Tangible/Intangible).</div>
+    <div class="key"><b>Liabilities</b> = obligations to be paid — <span class="term">Current</span> (within a year) vs <span class="term">Non-Current</span> (after a year, e.g. bank loan, debentures).</div>
+    <p><b>Capital</b> — owner's investment in the firm. <b>Drawings</b> — money/goods withdrawn by the owner for personal use. <b>Debtors</b> — owe the business money (an asset). <b>Creditors</b> — the business owes them (a liability).</p>
+    <p><b>Revenue Expenditure</b> — benefit used up within a year (e.g. rent). <b>Capital Expenditure</b> — benefit lasts beyond a year (e.g. buying machinery). <b>Deferred Revenue Expenditure</b> — revenue in nature, but benefit spreads over several years (e.g. a huge one-off ad campaign).</p>
+    <div class="formula"><small>Profit &amp; Loss</small>Profit = Revenue − Expenses &nbsp;|&nbsp; Loss = Expenses − Revenue</div>
+    <p><b>Trade Discount</b> is never recorded in books (it's netted off the invoice); <b>Cash Discount</b> is always recorded, since it rewards prompt payment.</p>
+  </div>
+
+  <!-- ================= CHAPTER 2 ================= -->
+  <div class="chapter c2" id="ch2">
+    <div class="chapter-head">
+      <div class="num-badge">2</div>
+      <div>
+        <p class="tag">Chapter Two</p>
+        <h2>Theory Base of Accounting — GAAP, Principles &amp; Standards</h2>
+      </div>
+    </div>
+
+    <div class="objectives">
+      <p class="lbl">You should be able to</p>
+      <ul>
+        <li>Describe Accounting Assumptions and Accounting Principles</li>
+        <li>Explain Accounting Standards and IFRS, with their objectives</li>
+        <li>Distinguish Cash Basis vs Accrual Basis of accounting</li>
+      </ul>
+    </div>
+
+    <div class="key">Accounting principles, concepts and conventions together form <b>GAAP</b> — Generally Accepted Accounting Principles — the rulebook that keeps financial statements uniform and comparable across firms and years.</div>
+
+    <h3 class="section-h"><span class="dot"></span>Three Fundamental Assumptions</h3>
+    <div class="two-col">
+      <div class="diff-card"><h4>Going Concern</h4><p style="font-size:13.5px">The business is assumed to run indefinitely — so fixed assets are recorded at book value, and capital vs revenue expenditure are distinguished.</p></div>
+      <div class="diff-card"><h4>Consistency</h4><p style="font-size:13.5px">Once an accounting method is chosen, apply it every year for meaningful comparison — changes are allowed only with full disclosure.</p></div>
+    </div>
+    <div class="diff-card" style="margin-top:14px"><h4>Accrual</h4><p style="font-size:13.5px">Revenue and costs are recorded when <i>earned/incurred</i>, not when cash actually changes hands — enabling accurate period-to-period matching.</p></div>
+
+    <h3 class="section-h"><span class="dot"></span>The Nine Accounting Principles</h3>
+    <table class="clay">
+      <tr><th>#</th><th>Principle</th><th>In one line</th></tr>
+      <tr><td>1</td><td>Accounting Entity</td><td>Business ≠ owner; owner is treated as a creditor for capital invested</td></tr>
+      <tr><td>2</td><td>Money Measurement</td><td>Only events expressible in money are recorded (ignores strikes, morale, etc.)</td></tr>
+      <tr><td>3</td><td>Accounting Period</td><td>Life of the business is sliced into measurable intervals (usually 1 year)</td></tr>
+      <tr><td>4</td><td>Full Disclosure</td><td>All material facts must appear in statements/notes — nothing concealed</td></tr>
+      <tr><td>5</td><td>Materiality</td><td>Only disclose what's significant enough to influence a user's decision</td></tr>
+      <tr><td>6</td><td>Prudence</td><td>Anticipate no profit, provide for every probable loss</td></tr>
+      <tr><td>7</td><td>Cost</td><td>Assets are recorded at historical (acquisition) cost, not market value</td></tr>
+      <tr><td>8</td><td>Matching</td><td>Match expenses of a period to the revenue that period earned</td></tr>
+      <tr><td>9</td><td>Dual Aspect</td><td>Every transaction has a debit AND a credit of equal value</td></tr>
+    </table>
+
+    <div class="formula"><small>The Accounting Equation</small>Assets = Capital + Liabilities</div>
+    <div class="example"><b>Example:</b> Ram starts business with cash ₹1,00,000 → Assets ₹1,00,000 = Capital ₹1,00,000. The equation always balances.</div>
+
+    <h3 class="section-h"><span class="dot"></span>Cash Basis vs Accrual Basis</h3>
+    <table class="clay">
+      <tr><th>Basis</th><th>Accrual</th><th>Cash</th></tr>
+      <tr><td>Transactions recorded</td><td>Both cash &amp; credit</td><td>Only cash</td></tr>
+      <tr><td>Profit/Loss accuracy</td><td>Correct — complete record</td><td>Incorrect — partial record</td></tr>
+      <tr><td>Capital vs Revenue split</td><td>Made</td><td>Not made</td></tr>
+    </table>
+    <div class="key">Since 2013, the Companies Amendment Act makes <b>accrual basis mandatory</b> for all companies in India.</div>
+
+    <h3 class="section-h"><span class="dot"></span>Accounting Standards &amp; IFRS</h3>
+    <p>The ICAI's Accounting Standards Board (est. 1977) drafts standards that the ICAI Council notifies for use. Purpose: uniformity, reliability, fraud prevention, and easier audits. <b>IFRS</b> (International Financial Reporting Standards, from the IASB) are <span class="term">principle-based</span> and use <span class="term">fair value</span>; Indian standards were historically <span class="term">rule-based</span> and used <span class="term">historical cost</span>.</p>
+  </div>
+
+  <!-- ================= CHAPTER 3 ================= -->
+  <div class="chapter c3" id="ch3">
+    <div class="chapter-head">
+      <div class="num-badge">3</div>
+      <div>
+        <p class="tag">Chapter Three</p>
+        <h2>Recording of Transactions</h2>
+      </div>
+    </div>
+
+    <div class="objectives">
+      <p class="lbl">You should be able to</p>
+      <ul>
+        <li>Prepare accounting vouchers and apply the accounting equation</li>
+        <li>Record transactions using the rules of debit and credit</li>
+        <li>Use the journal, subsidiary books, and the cash book</li>
+      </ul>
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>Accounting Equation in Motion</h3>
+    <p>Every transaction shifts the equation but keeps both sides equal. A quick worked chain (starting capital ₹3,00,000):</p>
+    <table class="clay">
+      <tr><th>Transaction</th><th>Effect</th></tr>
+      <tr><td>Commenced business with cash ₹3,00,000</td><td>Cash +3,00,000 = Capital +3,00,000</td></tr>
+      <tr><td>Bought goods from Ram (credit) ₹30,000</td><td>Stock +30,000 = Creditors +30,000</td></tr>
+      <tr><td>Sold goods (cost ₹10,000) for ₹13,000 cash</td><td>Cash +13,000, Stock −10,000 = Capital +3,000 (profit)</td></tr>
+      <tr><td>Paid creditors ₹20,000</td><td>Cash −20,000 = Creditors −20,000</td></tr>
+      <tr><td>Rent paid ₹5,000</td><td>Cash −5,000 = Capital −5,000</td></tr>
+      <tr><td>Commission received ₹8,000</td><td>Cash +8,000 = Capital +8,000</td></tr>
+    </table>
+    <div class="key">Outstanding/accrued income is an <b>asset</b> (earned but not yet received). Income received in advance is a <b>liability</b> (received but not yet earned). Prepaid expense is an <b>asset</b>; outstanding expense is a <b>liability</b>.</div>
+
+    <h3 class="section-h"><span class="dot"></span>Rules of Debit &amp; Credit</h3>
+    <div class="two-col">
+      <div class="diff-card">
+        <h4>Traditional Approach</h4>
+        <p style="font-size:13.5px"><b>Personal A/c</b> — Debit the receiver, Credit the giver<br>
+        <b>Real A/c</b> — Debit what comes in, Credit what goes out<br>
+        <b>Nominal A/c</b> — Debit expenses/losses, Credit incomes/gains</p>
+      </div>
+      <div class="diff-card">
+        <h4>Modern Approach</h4>
+        <p style="font-size:13.5px">Assets ↑ = Debit &nbsp;|&nbsp; Expenses ↑ = Debit<br>
+        Liabilities ↑ = Credit &nbsp;|&nbsp; Revenue ↑ = Credit &nbsp;|&nbsp; Capital ↑ = Credit</p>
+      </div>
+    </div>
+    <div class="key"><b>Memory anchor:</b> Assets &amp; Expenses carry a natural <span class="term">Debit</span> balance. Liabilities, Capital &amp; Revenue carry a natural <span class="term">Credit</span> balance.</div>
+
+    <h3 class="section-h"><span class="dot"></span>Source Documents &amp; Vouchers</h3>
+    <div class="pill-row">
+      <div class="pill">Invoice / Bill</div><div class="pill">Cash Memo</div><div class="pill">Pay-in-slip</div>
+      <div class="pill">Receipt</div><div class="pill">Cheque</div><div class="pill">Debit Note</div><div class="pill">Credit Note</div>
+    </div>
+    <p>Vouchers split into <b>Cash Vouchers</b> (Debit voucher = payment, Credit voucher = receipt) and <b>Transfer/Non-Cash Vouchers</b> (credit sales, depreciation, bad debts).</p>
+
+    <h3 class="section-h"><span class="dot"></span>Sample Journal Entries</h3>
+    <div class="journal">
+      <div class="je-title">Goods Purchased for Cash</div>
+      <code>Purchase A/c &nbsp;Dr.<br>&nbsp;&nbsp;&nbsp;To Cash A/c</code>
+    </div>
+    <div class="journal">
+      <div class="je-title">Goods Sold on Credit to Mohan</div>
+      <code>Mohan &nbsp;Dr.<br>&nbsp;&nbsp;&nbsp;To Sales A/c</code>
+    </div>
+    <div class="journal">
+      <div class="je-title">Interest on Capital</div>
+      <code>Interest on Capital A/c &nbsp;Dr.<br>&nbsp;&nbsp;&nbsp;To Capital A/c</code>
+    </div>
+    <div class="journal">
+      <div class="je-title">Bad Debts</div>
+      <code>Bad Debts A/c &nbsp;Dr.<br>&nbsp;&nbsp;&nbsp;To Debtors A/c</code>
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>Goods &amp; Services Tax (GST) Essentials</h3>
+    <div class="key">GST replaced India's older cascading indirect taxes from <b>1 July 2017</b>. Slabs run 5%, 12%, 18%, 28% (plus 0% on essentials). <span class="term">Input GST</span> is set off against <span class="term">Output GST</span> — tax is effectively charged only on value added.</div>
+    <div class="pill-row">
+      <div class="pill">CGST — Centre's share</div>
+      <div class="pill">SGST/UTGST — State's share</div>
+      <div class="pill">IGST — inter-state sales, goes to Centre</div>
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>Subsidiary Books</h3>
+    <table class="clay">
+      <tr><th>Book</th><th>Records</th></tr>
+      <tr><td>Cash Book</td><td>All cash &amp; bank receipts/payments</td></tr>
+      <tr><td>Purchases Book</td><td>Credit purchases of goods only</td></tr>
+      <tr><td>Sales Book</td><td>Credit sales of goods only</td></tr>
+      <tr><td>Purchases Return Book</td><td>Goods returned to suppliers (via Debit Note)</td></tr>
+      <tr><td>Sales Return Book</td><td>Goods returned by customers (via Credit Note)</td></tr>
+      <tr><td>Journal Proper</td><td>Everything that doesn't fit elsewhere</td></tr>
+    </table>
+    <div class="key">A <b>Contra Entry</b> (marked "C" in the L.F. column) moves money between the Cash and Bank columns of the same cash book — e.g. depositing cash into the bank.</div>
+  </div>
+
+  <!-- ================= CHAPTER 4 ================= -->
+  <div class="chapter c4" id="ch4">
+    <div class="chapter-head">
+      <div class="num-badge">4</div>
+      <div>
+        <p class="tag">Chapter Four</p>
+        <h2>Bank Reconciliation Statement</h2>
+      </div>
+    </div>
+
+    <div class="objectives">
+      <p class="lbl">You should be able to</p>
+      <ul>
+        <li>Explain the meaning and purpose of a Bank Reconciliation Statement (BRS)</li>
+        <li>Identify causes of difference between Cash Book and Pass Book</li>
+        <li>Prepare a BRS and an Adjusted Cash Book</li>
+      </ul>
+    </div>
+
+    <div class="key">A <b>BRS</b> is a schedule matching the bank column of your Cash Book against the bank's Pass Book/Statement, to explain — and correct — any difference between the two.</div>
+
+    <h3 class="section-h"><span class="dot"></span>Why Balances Differ</h3>
+    <div class="two-col">
+      <div class="diff-card">
+        <h4 style="color:var(--sky-dark)">In Cash Book, not yet in Pass Book</h4>
+        <ul style="font-size:13.5px">
+          <li>Cheques issued but not presented</li>
+          <li>Cheques deposited but not yet collected</li>
+          <li>Cheques deposited but dishonoured</li>
+        </ul>
+      </div>
+      <div class="diff-card">
+        <h4 style="color:var(--sky-dark)">In Pass Book, not yet in Cash Book</h4>
+        <ul style="font-size:13.5px">
+          <li>Interest allowed by bank</li>
+          <li>Bank charges / commission</li>
+          <li>Direct deposits or payments by/for the customer</li>
+          <li>Interest &amp; dividends collected by bank</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>Why Bother? — Importance of BRS</h3>
+    <div class="pill-row">
+      <div class="pill">Catches errors/omissions</div>
+      <div class="pill">Confirms true bank balance</div>
+      <div class="pill">Enables amended cash book</div>
+      <div class="pill">Reduces scope for fraud</div>
+      <div class="pill">Tracks cheques under collection</div>
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>Quick Reading Rule</h3>
+    <div class="key">
+      Debit balance in Cash Book (or Credit balance in Pass Book) = <b>favourable balance</b> → treat as a <span class="term">+ item</span>.<br>
+      Credit balance in Cash Book (or Debit balance in Pass Book) = <b>overdraft</b> → treat as a <span class="term">− item</span>.
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>Format: Starting from Cash Book Balance</h3>
+    <table class="clay">
+      <tr><th>Particulars</th><th>+ Item</th><th>− Item</th></tr>
+      <tr><td>Balance as per Cash Book</td><td>✓</td><td></td></tr>
+      <tr><td>Add: credited in Pass Book, not in Cash Book</td><td>✓</td><td></td></tr>
+      <tr><td>Less: debited in Cash Book, not in Pass Book</td><td></td><td>✓</td></tr>
+      <tr><td>Less: debited in Pass Book, not in Cash Book</td><td></td><td>✓</td></tr>
+      <tr><td>Add: credited in Cash Book, not in Pass Book</td><td>✓</td><td></td></tr>
+      <tr><td><b>Balance as per Pass Book</b></td><td colspan="2" style="text-align:center">Total (+) − Total (−)</td></tr>
+    </table>
+
+    <h3 class="section-h"><span class="dot"></span>Amended Cash Book Method</h3>
+    <p>In practice, the Cash Book is first corrected for its own errors and for bank-only items (interest, charges, direct debits/credits, dishonoured cheques) — arriving at a new balance. Only <i>then</i> is the BRS built from that adjusted figure.</p>
+    <div class="key">Never adjust the Cash Book for: cheques deposited but not yet credited, cheques issued but not yet presented, or errors that exist only in the Pass Book — these stay in the BRS, not the Cash Book.</div>
+  </div>
+
+  <!-- ================= CHAPTER 5 ================= -->
+  <div class="chapter c5" id="ch5">
+    <div class="chapter-head">
+      <div class="num-badge">5</div>
+      <div>
+        <p class="tag">Chapter Five</p>
+        <h2>Depreciation, Provisions &amp; Reserves</h2>
+      </div>
+    </div>
+
+    <div class="objectives">
+      <p class="lbl">You should be able to</p>
+      <ul>
+        <li>State the meaning, need and factors affecting depreciation</li>
+        <li>Explain methods of charging depreciation, and their accounting treatment</li>
+        <li>Differentiate Provisions from Reserves, and classify types of reserves</li>
+      </ul>
+    </div>
+
+    <div class="key"><b>Depreciation</b> = the systematic allocation of a fixed asset's cost over its useful life, reflecting wear, time, or obsolescence — per AS-6 (Revised), ICAI.</div>
+
+    <div class="pill-row">
+      <div class="pill">Obsolescence — outdated by new tech</div>
+      <div class="pill">Amortisation — writing off intangibles</div>
+      <div class="pill">Depletion — exhausting natural resources</div>
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>Why Depreciate?</h3>
+    <div class="pill-row">
+      <div class="pill">True profit/loss</div>
+      <div class="pill">Fair asset valuation</div>
+      <div class="pill">Accurate production cost</div>
+      <div class="pill">Correct tax computation</div>
+      <div class="pill">Funds for asset replacement</div>
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>Two Core Methods</h3>
+    <div class="formula"><small>Straight Line Method</small>Annual Depreciation = (Cost − Scrap Value) ÷ Useful Life</div>
+    <div class="example"><b>Example:</b> Machine costs ₹2,25,000, scrap value ₹25,000, life 5 years → Depreciation = (2,25,000 − 25,000) ÷ 5 = <b>₹40,000/year</b>, constant every year.</div>
+    <div class="key"><b>Diminishing Balance Method:</b> a fixed % is charged each year on the reducing <span class="term">book value</span> (not original cost) — so the depreciation amount shrinks year on year, unlike the straight-line method.</div>
+
+    <h3 class="section-h"><span class="dot"></span>Recording Depreciation — Two Methods</h3>
+    <div class="journal">
+      <div class="je-title">Method 1 — Direct to Asset A/c</div>
+      <code>Depreciation A/c &nbsp;Dr.<br>&nbsp;&nbsp;&nbsp;To Asset A/c</code>
+    </div>
+    <div class="journal">
+      <div class="je-title">Method 2 — Via Provision for Depreciation A/c</div>
+      <code>Depreciation A/c &nbsp;Dr.<br>&nbsp;&nbsp;&nbsp;To Provision for Depreciation A/c<br><br>(On sale) Provision for Depreciation A/c &nbsp;Dr.<br>&nbsp;&nbsp;&nbsp;To Asset A/c</code>
+    </div>
+
+    <h3 class="section-h"><span class="dot"></span>Provisions vs Reserves</h3>
+    <table class="clay">
+      <tr><th>Basis</th><th>Provision</th><th>Reserve</th></tr>
+      <tr><td>Purpose</td><td>Meet a known liability of uncertain amount</td><td>Strengthen financial position / meet unforeseen needs</td></tr>
+      <tr><td>Nature</td><td>Charge against profit</td><td>Appropriation of profit</td></tr>
+      <tr><td>Made even in a loss year?</td><td>Yes — compulsory</td><td>No — only from adequate profit</td></tr>
+      <tr><td>Effect</td><td>Reduces net profit</td><td>Reduces divisible profit only</td></tr>
+    </table>
+    <div class="key">Common provisions: <span class="term">Depreciation</span>, <span class="term">Doubtful Debts</span>, <span class="term">Taxation</span>, <span class="term">Discount on Debtors</span>.</div>
+
+    <h3 class="section-h"><span class="dot"></span>Types of Reserves</h3>
+    <div class="two-col">
+      <div class="diff-card">
+        <h4 style="color:var(--butter-dark)">Revenue Reserves</h4>
+        <p style="font-size:13.5px"><b>General</b> — free reserve for unforeseen contingencies (optional, needs adequate profit).<br><b>Specific</b> — earmarked for one purpose, e.g. Dividend Equalisation Reserve, Debenture Redemption Reserve.</p>
+      </div>
+      <div class="diff-card">
+        <h4 style="color:var(--terracotta-dark)">Capital Reserves</h4>
+        <p style="font-size:13.5px">Built from capital profits (e.g. profit on sale of fixed assets, securities premium). Not normally distributable as cash dividend unless specific legal conditions are met.</p>
+      </div>
+    </div>
+    <div class="key">If a reserve's funds are actually invested outside the business, it becomes a <b>Reserve Fund</b>.</div>
+  </div>
+
+  <!-- ================= APPROPRIATENESS VERDICT ================= -->
+  <div class="verdict">
+    <div class="badge-yes">✔ Yes — Fully Appropriate for Commerce Students</div>
+    <h2>Is this right for commerce students?</h2>
+    <p>Yes. This is standard <b>CBSE Class 11 Commerce</b> Accountancy content, and it maps cleanly onto the official syllabus (Part A: Theory Base of Accounting; Part A/B: Recording of Transactions, Bank Reconciliation, Depreciation, Provisions &amp; Reserves). It's exactly the foundation Class 11–12 Commerce students need before moving into partnership accounts, company accounts, and eventually B.Com-level financial accounting.</p>
+    <p style="margin-bottom:0">A few notes worth flagging to students: the <b>GST rate slab</b> mentioned (a "9%" figure appears once in the source, alongside 5/12/18/28%) looks like a typo for 9%+9% CGST/SGST — worth double-checking against the current CBSE textbook. Also, since GST and Ind AS references evolve, it's good practice to cross-check the very latest rate structure and standards with your teacher or the current NCERT/CBSE edition before an exam.</p>
+  </div>
+
+  <footer>Team Alum Steve · Claymorphism Edition · Crafted for revision, not replacement of your textbook</footer>
+</div>
+</body>
+</html>
